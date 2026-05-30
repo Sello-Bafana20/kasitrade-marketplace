@@ -1,0 +1,10 @@
+# Increase the maximum size allowed for POST data streams
+php_value upload_max_filesize 64M
+php_value post_max_size 64M
+php_value memory_limit 128M
+
+# Turn off security filtering modules that mistake long text for attacks
+<IfModule mod_security.c>
+    SecFilterEngine Off
+    SecFilterScanPOST Off
+</IfModule>

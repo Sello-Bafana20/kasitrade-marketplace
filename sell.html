@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Product - KasiTrade</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- THE ABSOLUTE PAGE GUARD -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let activeUser = localStorage.getItem("currentUser");
+            
+            // If the storage value is completely missing, empty, or undefined, boot them out
+            if (!activeUser || activeUser === "null" || activeUser === "undefined") {
+                alert("🔒 Access Denied! You must log in first to post products.");
+                window.location.href = "index.html";
+            }
+        });
+    </script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+
+<body>
+
+<!-- FIX: Added navbar so users can navigate back to Home from the Sell page -->
+<div class="navbar">
+    <h2>KasiTrade</h2>
+    
+    <button type="button" class="menu-toggle-btn" onclick="toggleMobileMenu()">☰ Menu</button>
+    
+    <div id="navLinks" class="nav-links-wrapper">
+        <a href="index.html">Home</a>
+        <a href="javascript:void(0)" onclick="openAuth('login')">Login</a>
+        <a href="javascript:void(0)" onclick="openAuth('register')">Register</a>
+        <a href="javascript:void(0)" onclick="requireAuth(() => window.location.href='sell.html')">Sell</a>
+        <a href="javascript:void(0)" onclick="openAdminLogin()">Admin</a>
+        <button type="button" onclick="toggleCart()">Cart 🛒 (<span id="cartCount">0</span>)</button>
+    </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="profile"></div>
+
+<!-- CART PANEL -->
+<div id="cartPanel" class="cart">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="total"></h3>
+    <button onclick="toggleCart()">Close</button>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<div class="sell-container">
+    <div class="sell-card">
+        <h1>Sell Product</h1>
+
+        <input id="prodName" placeholder="Product Name">
+        <input id="prodPrice" type="number" placeholder="Price (R)">
+        <input id="prodLocation" placeholder="Location">
+        <textarea id="prodDescription" placeholder="Description"></textarea>
+        <input id="sellerContact" placeholder="Contact Number">
+        <input type="file" id="prodImage" accept="image/*" onchange="encodeImageFile(this)">
+
+        
+        <button onclick="submitProduct()">
+             Post Product
+        </button>
+
+        
+        <br>
+        <a href="index.html" style="text-align: center; color: #64748b; text-decoration: none; font-weight: bold;">Back to Home</a>
+    </div>
+</div>
+
+<!-- FOOTER WITH ACADEMIC DISCLAIMER -->
+<footer>
+    <p>© 2026 KasiTrade</p>
+    <p style="color: #ef4444; font-size: 13px; font-weight: bold; margin-top: 8px; max-width: 600px; margin-left: auto; margin-right: auto; padding: 0 15px;">
+        ⚠️ DISCLAIMER: This website is created strictly for academic and demonstration purposes. No real transactions, sales, or product distribution take place on this platform. Please do not enter real financial details or attempt to purchase any listed items.
+    </p>
+</footer>
+
+
+<script src="script.js"></script>
+<script>initApp();</script>
+
+</body>
+</html>

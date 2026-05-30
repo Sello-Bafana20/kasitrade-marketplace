@@ -1,0 +1,329 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7ff;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: white;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+}
+
+.navbar button {
+    background: white;
+    color: #2563eb;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+}
+
+/* PROFILE */
+.profile {
+    background: white;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* PRODUCTS GRID */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    padding: 30px 20px;
+}
+
+/* FIX: Made cards auto-adjust size seamlessly without crushing layout grids */
+.product {
+    background: #7c3aed;
+    padding: 20px;
+    width: 87%;
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #2563eb;
+    color: white;
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* FIX: Made image fill card width nicely while holding crisp aspect ratios */
+.product img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.product img:hover {
+    transform: scale(1.2);
+}
+
+/* CART PANEL */
+
+.cart {
+    position: fixed;
+    right: -350px;
+    top: 0;
+    width: 300px;
+    height: 100%;
+    background: white;
+    padding: 20px;
+    transition: 0.3s ease;
+    overflow-y: auto;
+    /* FIX: Increased z-index to fly above the mobile menu layer safely */
+    z-index: 2500; 
+    box-shadow: -5px 0 15px rgba(0,0,0,0.15);
+}
+
+.cart.active {
+    right: 0;
+}
+
+/* FIX: Styled the login/register popups cleanly so inputs are clearly visible */
+.authBox {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2000;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 1px solid #e2e8f0;
+}
+
+.authBox h2 {
+    margin: 0 0 10px 0;
+    color: #1e293b;
+}
+
+.authBox input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.authBox button {
+    padding: 10px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.authBox a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* FIX: Semi-transparent backdrop behind auth popups */
+.authBox-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1999;
+}
+
+/* SELL PANEL */
+.sell-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.sell-card {
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    background-color: #7c3aed;
+}
+
+.sell-card input, .sell-card textarea {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.sell-card textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.sell-card button {
+    padding: 14px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ADMIN PANEL */
+.admin-container {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.admin-box {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 40px 20px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111;
+    color: #999;
+    margin-top: 50px;
+}
+
+
+/* ==========================================
+   UPDATED NAVBAR & MOBILE DROPDOWN STYLES
+   ========================================== */
+
+/* Base configuration setup for desktop sizes */
+.menu-toggle-btn {
+    display: none; /* Always hidden on desktop screens */
+}
+
+.nav-links-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+/* 📱 SMARTPHONES ONLY (Screens up to 576px wide) */
+@media (max-width: 576px) {
+    .navbar {
+        flex-direction: row; /* Keep logo and menu button on the same line */
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        position: relative;
+    }
+
+    /* Show the hamburger menu toggle button on mobile */
+    .menu-toggle-btn {
+        display: block !important;
+        background: white;
+        color: #2563eb;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* Hide the navbar links links panel by default on load layout initialization */
+    .nav-links-wrapper {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        background: #7c3aed;
+        position: absolute;
+        top: 100%; /* Drop down right below the navbar */
+        left: 0;
+        padding: 15px 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        z-index: 1500;
+    }
+
+    /* THE MAGIC TRIGGER CLASS: When active, display the dropdown panel items stack */
+    .nav-links-wrapper.show-menu {
+        display: flex !important;
+    }
+
+    .navbar a {
+        display: block;
+        width: 85%;
+        text-align: center;
+        margin: 5px auto;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    .navbar div button {
+        width: 85% !important;
+        margin: 5px auto !important;
+        display: block;
+    }
+}

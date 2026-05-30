@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KasiTrade</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+
+<body onload="initApp()">
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+    <h2>KasiTrade</h2>
+    
+    <!-- THE MENU TOGGLE BUTTON (Hidden on Desktops, visible on phones) -->
+    <button type="button" class="menu-toggle-btn" onclick="toggleMobileMenu()">☰ Menu</button>
+    
+    <!-- NAV LINKS CONTAINER GROUP -->
+    <div id="navLinks" class="nav-links-wrapper">
+        <a href="index.html">Home</a>
+        <a href="javascript:void(0)" onclick="openAuth('login')">Login</a>
+        <a href="javascript:void(0)" onclick="openAuth('register')">Register</a>
+        <a href="javascript:void(0)" onclick="requireAuth(() => window.location.href='sell.html')">Sell</a>
+        <a href="javascript:void(0)" onclick="openAdminLogin()">Admin</a>
+        <button type="button" onclick="toggleCart()">Cart 🛒 (<span id="cartCount">0</span>)</button>
+    </div>
+</div>
+
+
+<!-- HERO -->
+<div class="hero">
+
+<h1>Welcome to KasiTrade</h1>
+
+<p>
+Buy & Sell safely in your community
+</p>
+
+<!-- SEARCH FILTER CONTAINER INPUT COMPONENT -->
+<div style="margin-top:20px;">
+    <input type="text" id="marketSearch" onkeyup="filterMarketplace()" placeholder="🔍 Search products by name or neighborhood location..." style="width:80%; max-width:500px; padding:12px 20px; border:none; border-radius:30px; font-size:16px; box-shadow:0 4px 10px rgba(0,0,0,0.15); outline:none;">
+</div>
+
+
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="profile"></div>
+
+<!-- PRODUCTS -->
+<!-- FIX: Removed onmouseover="move()" onmouseout="moveBack()" — those functions were never defined -->
+<div id="productContainer" class="products"></div>
+
+<!-- CART -->
+<div id="cartPanel" class="cart">
+
+<h2>Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<h3 id="total"></h3>
+
+<button onclick="toggleCart()">
+Close
+</button>
+
+<button onclick="checkout()">
+Checkout
+</button>
+
+</div>
+
+<!-- FIX: Removed the old inline #authModal HTML that conflicted with the JS-generated .authBox popups.
+     The openAuth() function in script.js now dynamically creates the login/register/admin popups. -->
+
+<!-- FOOTER WITH ACADEMIC DISCLAIMER -->
+<footer>
+    <p>© 2026 KasiTrade</p>
+    <p style="color: #ef4444; font-size: 13px; font-weight: bold; margin-top: 8px; max-width: 600px; margin-left: auto; margin-right: auto; padding: 0 15px;">
+        ⚠️ DISCLAIMER: This website is created strictly for academic and demonstration purposes. No real transactions, sales, or product distribution take place on this platform. Please do not enter real financial details or attempt to purchase any listed items.
+    </p>
+</footer>
+
+
+<script src="script.js?v=1000"></script>
+
+</body>
+</html>
